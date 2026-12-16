@@ -353,7 +353,7 @@
       background-color: #fefce8;
     }
 
-    body.editing pre[contenteditable="true"]:focus {
+    body.editing pre [contenteditable="true"]:focus {
       background-color: #111827;
     }
 
@@ -685,7 +685,7 @@
       <a id="link-stl" class="btn btn-secondary" href="carebox-enclosure.stl" download="">Download 3D Model (.STL)</a>
     </div>
 
-    <h3 data-sync-text="h3-code">Arduino Code (<code>carebox.ino</code>)</h3>
+    <h3 data-sync-html="h3-code">Arduino Code (<code>carebox.ino</code>)</h3>
     <pre><code data-sync-text="arduino-code">#include &lt;Wire.h&gt;
 #include &lt;LiquidCrystal_I2C.h&gt;
 #include &lt;Servo.h&gt;
@@ -915,6 +915,15 @@ void loop() {
   let imageDocsMap = {};
   let activeUploadCardId = null;
   let saveTimer = null;
+  const fieldLastTyped = {};
+
+  function isFieldProtected(key, el) {
+    if (!el) return false;
+    const active = document.activeElement;
+    if (active && (active === el || el.contains(active))) return true;
+    const last = fieldLastTyped[key] || 0;
+    return Date.now() - last < 3000;
+  }
 
   function setStatus(state, text) {
     const dot = document.getElementById("status-dot");
@@ -934,6 +943,10 @@ void loop() {
     document.querySelectorAll("figcaption").forEach((el) => {
       el.setAttribute("contenteditable", enable ? "true" : "false");
     });
+
+    if (!enable) {
+      saveMainDocNow();
+    }
 
     const url = new URL(window.location.href);
     if (enable) {
@@ -956,7 +969,7 @@ void loop() {
   function scheduleSaveMainDoc() {
     setStatus("", "Saving changes...");
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(saveMainDocNow, 650);
+    saveTimer = setTimeout(saveMainDocNow, 1100);
   }
 
   async function saveMainDocNow() {
@@ -985,73 +998,103 @@ void loop() {
     }
   }
 
-  function renderCards() {
+  function createCardElement(card) {
+    const figure = document.createElement("figure");
+    figure.className = "uploadable";
+    figure.dataset.cardId = card.id;
+
+    const removeBtn = document.createElement("button");
+    removeBtn.type = "button";
+    removeBtn.className = "remove-box-btn";
+    removeBtn.title = "Remove image box";
+    removeBtn.textContent = "×";
+    removeBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      removeImageBox(card.id);
+    });
+
+    const img = document.createElement("img");
+    img.src = card.dataUrl || card.placeholder || "https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Image";
+    img.alt = card.caption || "Project Screenshot";
+    img.addEventListener("click", () => {
+      if (!isEditMode) return;
+      activeUploadCardId = card.id;
+      document.getElementById("hidden-file-input").click();
+    });
+
+    const hint = document.createElement("span");
+    hint.className = "upload-hint";
+    hint.textContent = "Click image to upload photo";
+    hint.addEventListener("click", () => {
+      if (!isEditMode) return;
+      activeUploadCardId = card.id;
+      document.getElementById("hidden-file-input").click();
+    });
+
+    const caption = document.createElement("figcaption");
+    caption.textContent = card.caption || "Figure caption (click to edit)";
+    caption.setAttribute("contenteditable", isEditMode ? "true" : "false");
+
+    let capTimer = null;
+    caption.addEventListener("input", () => {
+      fieldLastTyped["cap-" + card.id] = Date.now();
+      clearTimeout(capTimer);
+      setStatus("", "Saving caption...");
+      capTimer = setTimeout(async () => {
+        try {
+          await setDoc(doc(IMAGES_COL_REF, card.id), { caption: caption.textContent }, { merge: true });
+          setStatus("synced", "Saved & synced across laptops");
+        } catch (err) {
+          setStatus("error", "Caption sync error");
+        }
+      }, 1100);
+    });
+
+    figure.appendChild(removeBtn);
+    figure.appendChild(img);
+    figure.appendChild(hint);
+    figure.appendChild(caption);
+    return figure;
+  }
+
+  function syncCardsDom() {
     const designGrid = document.getElementById("design-grid");
     const simGrid = document.getElementById("simulation-grid");
-
     const allCards = Object.values(imageDocsMap).sort((a, b) => (a.order || 0) - (b.order || 0));
+    const validIds = new Set(allCards.map((c) => c.id));
 
-    [designGrid, simGrid].forEach((grid) => (grid.innerHTML = ""));
+    // Remove deleted cards without touching active ones
+    document.querySelectorAll("figure[data-card-id]").forEach((fig) => {
+      if (!validIds.has(fig.dataset.cardId)) {
+        fig.remove();
+      }
+    });
 
+    // Update existing cards in place or append new ones
     allCards.forEach((card) => {
       const targetGrid = card.section === "simulation" ? simGrid : designGrid;
       if (!targetGrid) return;
 
-      const figure = document.createElement("figure");
-      figure.className = "uploadable";
-      figure.dataset.cardId = card.id;
+      let fig = targetGrid.querySelector(`figure[data-card-id="${card.id}"]`);
+      if (!fig) {
+        fig = createCardElement(card);
+        targetGrid.appendChild(fig);
+        return;
+      }
 
-      const removeBtn = document.createElement("button");
-      removeBtn.type = "button";
-      removeBtn.className = "remove-box-btn";
-      removeBtn.title = "Remove image box";
-      removeBtn.textContent = "×";
-      removeBtn.addEventListener("click", (e) => {
-        e.stopPropagation();
-        removeImageBox(card.id);
-      });
+      const img = fig.querySelector("img");
+      const nextSrc = card.dataUrl || card.placeholder || "https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Image";
+      if (img && img.src !== nextSrc) {
+        img.src = nextSrc;
+      }
 
-      const img = document.createElement("img");
-      img.src = card.dataUrl || card.placeholder || "https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Image";
-      img.alt = card.caption || "Project Screenshot";
-      img.addEventListener("click", () => {
-        if (!isEditMode) return;
-        activeUploadCardId = card.id;
-        document.getElementById("hidden-file-input").click();
-      });
-
-      const hint = document.createElement("span");
-      hint.className = "upload-hint";
-      hint.textContent = "Click image to upload photo";
-      hint.addEventListener("click", () => {
-        if (!isEditMode) return;
-        activeUploadCardId = card.id;
-        document.getElementById("hidden-file-input").click();
-      });
-
-      const caption = document.createElement("figcaption");
-      caption.textContent = card.caption || "Figure caption (click to edit)";
-      caption.setAttribute("contenteditable", isEditMode ? "true" : "false");
-
-      let capTimer = null;
-      caption.addEventListener("input", () => {
-        clearTimeout(capTimer);
-        setStatus("", "Saving caption...");
-        capTimer = setTimeout(async () => {
-          try {
-            await setDoc(doc(IMAGES_COL_REF, card.id), { caption: caption.textContent }, { merge: true });
-            setStatus("synced", "Saved & synced across laptops");
-          } catch (err) {
-            setStatus("error", "Caption sync error");
-          }
-        }, 650);
-      });
-
-      figure.appendChild(removeBtn);
-      figure.appendChild(img);
-      figure.appendChild(hint);
-      figure.appendChild(caption);
-      targetGrid.appendChild(figure);
+      const caption = fig.querySelector("figcaption");
+      if (caption && !isFieldProtected("cap-" + card.id, caption)) {
+        const nextCap = card.caption || "Figure caption (click to edit)";
+        if (caption.textContent !== nextCap) {
+          caption.textContent = nextCap;
+        }
+      }
     });
   }
 
@@ -1165,8 +1208,20 @@ void loop() {
     a.click();
   };
 
-  document.querySelectorAll("[data-sync-text], [data-sync-html]").forEach((el) => {
-    el.addEventListener("input", scheduleSaveMainDoc);
+  document.querySelectorAll("[data-sync-text]").forEach((el) => {
+    const key = "text-" + el.getAttribute("data-sync-text");
+    el.addEventListener("input", () => {
+      fieldLastTyped[key] = Date.now();
+      scheduleSaveMainDoc();
+    });
+  });
+
+  document.querySelectorAll("[data-sync-html]").forEach((el) => {
+    const key = "html-" + el.getAttribute("data-sync-html");
+    el.addEventListener("input", () => {
+      fieldLastTyped[key] = Date.now();
+      scheduleSaveMainDoc();
+    });
   });
 
   async function initCloudSync() {
@@ -1178,7 +1233,7 @@ void loop() {
     DEFAULT_CARDS.forEach((c) => {
       imageDocsMap[c.id] = { ...c };
     });
-    renderCards();
+    syncCardsDom();
 
     try {
       await signInAnonymously(auth);
@@ -1191,7 +1246,7 @@ void loop() {
         if (data.texts) {
           Object.entries(data.texts).forEach(([key, val]) => {
             const el = document.querySelector(`[data-sync-text="${key}"]`);
-            if (el && document.activeElement !== el && el.textContent !== val) {
+            if (el && !isFieldProtected("text-" + key, el) && el.textContent !== val) {
               el.textContent = val;
             }
           });
@@ -1200,7 +1255,7 @@ void loop() {
         if (data.htmls) {
           Object.entries(data.htmls).forEach(([key, val]) => {
             const el = document.querySelector(`[data-sync-html="${key}"]`);
-            if (el && document.activeElement !== el && el.innerHTML !== val) {
+            if (el && !isFieldProtected("html-" + key, el) && el.innerHTML !== val) {
               el.innerHTML = val;
             }
           });
@@ -1226,7 +1281,7 @@ void loop() {
           nextMap[docSnap.id] = { id: docSnap.id, ...docSnap.data() };
         });
         imageDocsMap = nextMap;
-        renderCards();
+        syncCardsDom();
       });
     } catch (err) {
       console.error("Firebase init failed:", err);
