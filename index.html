@@ -375,6 +375,60 @@
       margin-top: 1.25rem;
     }
 
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid #f3f4f6;
+    }
+
+    .section-header-row h2 {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .add-box-btn {
+      background-color: #eff6ff;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .add-box-btn:hover {
+      background-color: #dbeafe;
+    }
+
+    .remove-box-btn {
+      position: absolute;
+      top: 0.45rem;
+      right: 0.45rem;
+      background: rgba(17, 24, 39, 0.75);
+      color: #ffffff;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .remove-box-btn:hover {
+      background: #dc2626;
+    }
+
     footer {
       text-align: center;
       color: #6b7280;
@@ -388,7 +442,7 @@
 <div class="edit-bar" id="editorToolbar">
   <span><strong>Edit Mode Active:</strong> Click any text to edit it, or click any image box to upload your picture.</span>
   <div class="edit-bar-actions">
-    <button type="button" class="edit-btn edit-btn-subtle" onclick="openLinkModal()">Set Tinkercad Links</button>
+    <button type="button" class="edit-btn edit-btn-subtle" onclick="openLinkModal()">Set Tinkercad &amp; Fusion 360 Links</button>
     <button type="button" class="edit-btn" onclick="exportCleanHTML()">Download Final index.html</button>
   </div>
 </div>
@@ -397,12 +451,12 @@
 
 <div class="modal-backdrop" id="linkModal">
   <div class="modal-box">
-    <h3>Set Your Tinkercad Share Links</h3>
-    <p style="font-size: 0.86rem; color: #4b5563;">Paste your public Tinkercad URLs below so the buttons on your page work when hosted on GitHub.</p>
+    <h3>Set Your Simulation &amp; 3D Model Links</h3>
+    <p style="font-size: 0.86rem; color: #4b5563;">Paste your public Tinkercad simulation URL and Fusion 360 model URL below so the buttons work when hosted on GitHub.</p>
     <label for="circuitUrlInput">Tinkercad Circuit Simulation URL</label>
     <input type="url" id="circuitUrlInput" placeholder="https://www.tinkercad.com/things/..." />
-    <label for="modelUrlInput">Tinkercad 3D Model URL</label>
-    <input type="url" id="modelUrlInput" placeholder="https://www.tinkercad.com/things/..." />
+    <label for="modelUrlInput">Fusion 360 3D Model URL</label>
+    <input type="url" id="modelUrlInput" placeholder="https://a360.co/..." />
     <div class="modal-actions">
       <button type="button" class="edit-btn edit-btn-subtle" onclick="closeLinkModal()">Cancel</button>
       <button type="button" class="edit-btn" onclick="saveTinkercadLinks()">Save Links</button>
@@ -446,9 +500,12 @@
 
   <!-- 2. DESIGN AND CREATIVITY -->
   <section id="design">
-    <h2>2. Design and Creativity (3D Model)</h2>
+    <div class="section-header-row">
+      <h2>2. Design and Creativity (3D Model)</h2>
+      <button type="button" class="add-box-btn" onclick="addImageBox('design-grid', '3D Model View')">+ Add Image Box</button>
+    </div>
     <p>
-      I modeled the outer enclosure in <strong>Tinkercad 3D</strong> so it looks clean and friendly on a nightstand while protecting the electronics inside:
+      I modeled the outer enclosure in <strong>Fusion 360</strong> so it looks clean and friendly on a nightstand while protecting the electronics inside:
     </p>
     <ul>
       <li><strong>Rounded Corners:</strong> Added 4 mm rounded edges so there are no sharp corners when handling the box.</li>
@@ -456,14 +513,16 @@
       <li><strong>User-Friendly Front Layout:</strong> Includes a servo-controlled front dispensing slot, two circular holes for the ultrasonic sensor, an angled top cutout for the 16&times;2 LCD screen, and a large confirmation button.</li>
     </ul>
 
-    <div class="img-grid">
+    <div class="img-grid" id="design-grid">
       <figure class="uploadable" onclick="pickImageForSlot('img-3d-model', event)">
-        <img id="img-3d-model" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+3d-model.png" alt="CareBox 3D Model View" />
+        <button type="button" class="remove-box-btn" title="Remove this image box" onclick="removeImageBox(this, event)">&times;</button>
+        <img id="img-3d-model" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+3D+Model" alt="CareBox 3D Model View" />
         <span class="upload-hint">Click box to upload image</span>
-        <figcaption>Figure 1: Isometric view of my 3D model showing the LCD window, ultrasonic sensor holes, and pill chute.</figcaption>
+        <figcaption>Figure 1: Isometric view of my Fusion 360 model showing the LCD window, ultrasonic sensor holes, and pill chute.</figcaption>
       </figure>
       <figure class="uploadable" onclick="pickImageForSlot('img-3d-interior', event)">
-        <img id="img-3d-interior" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+3d-interior.png" alt="CareBox Internal Layout" />
+        <button type="button" class="remove-box-btn" title="Remove this image box" onclick="removeImageBox(this, event)">&times;</button>
+        <img id="img-3d-interior" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Interior+View" alt="CareBox Internal Layout" />
         <span class="upload-hint">Click box to upload image</span>
         <figcaption>Figure 2: Inside view showing the divider between the electronics bay and pill compartment.</figcaption>
       </figure>
@@ -472,7 +531,10 @@
 
   <!-- 3. SIMULATION AND COMPLEXITY -->
   <section id="simulation">
-    <h2>3. Simulation and Complexity</h2>
+    <div class="section-header-row">
+      <h2>3. Simulation and Complexity</h2>
+      <button type="button" class="add-box-btn" onclick="addImageBox('simulation-grid', 'Simulation Screenshot')">+ Add Image Box</button>
+    </div>
     <p>
       I built and tested the circuit in <strong>Tinkercad Circuits</strong> using an <strong>Arduino Uno R3</strong>. The code uses a simple state machine (<code>STANDBY</code> &rarr; <code>ALERT_DISPENSE</code> &rarr; <code>CONFIRMED</code>) with non-blocking <code>millis()</code> timers so the countdown screen, buzzer, servo motor, and two shutoff sensors all work smoothly at the same time.
     </p>
@@ -511,26 +573,26 @@
           <td><code>D8</code>, <code>D13</code></td>
           <td>Provides audio beeps and a visual light alert until the dose is taken.</td>
         </tr>
-      </tbody>
-    </table>
-
-    <div class="img-grid">
+    <div class="img-grid" id="simulation-grid">
       <figure class="uploadable" onclick="pickImageForSlot('img-circuit-standby', event)">
-        <img id="img-circuit-standby" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+circuit-standby.png" alt="Standby Countdown State" />
+        <button type="button" class="remove-box-btn" title="Remove this image box" onclick="removeImageBox(this, event)">&times;</button>
+        <img id="img-circuit-standby" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Standby+State" alt="Standby Countdown State" />
         <span class="upload-hint">Click box to upload image</span>
         <figcaption>Figure 3: Standby state showing the live countdown timer on the LCD.</figcaption>
       </figure>
       <figure class="uploadable" onclick="pickImageForSlot('img-circuit-alert', event)">
-        <img id="img-circuit-alert" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+circuit-alert.png" alt="Alert State" />
+        <button type="button" class="remove-box-btn" title="Remove this image box" onclick="removeImageBox(this, event)">&times;</button>
+        <img id="img-circuit-alert" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Alert+State" alt="Alert State" />
         <span class="upload-hint">Click box to upload image</span>
         <figcaption>Figure 4: Alert state — servo rotates 90&deg; open, LED turns on, and buzzer beeps.</figcaption>
       </figure>
+      <figure class="uploadable" onclick="pickImageForSlot('img-circuit-confirmed', event)">
+        <button type="button" class="remove-box-btn" title="Remove this image box" onclick="removeImageBox(this, event)">&times;</button>
+        <img id="img-circuit-confirmed" src="https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+Confirmed+State" alt="Confirmed State and Serial Monitor" />
+        <span class="upload-hint">Click box to upload image</span>
+        <figcaption>Figure 5: Dose confirmed by hand reach or button press — chute closes back to 0&deg; and logs confirmation to the Serial Monitor.</figcaption>
+      </figure>
     </div>
-    <figure class="uploadable" style="margin-top: 1rem;" onclick="pickImageForSlot('img-circuit-confirmed', event)">
-      <img id="img-circuit-confirmed" src="https://placehold.co/820x380/f3f4f6/374151?text=Click+to+Upload+circuit-confirmed.png" alt="Confirmed State and Serial Monitor" />
-      <span class="upload-hint">Click box to upload image</span>
-      <figcaption>Figure 5: Dose confirmed by hand reach or button press — chute closes back to 0&deg; and logs confirmation to the Serial Monitor.</figcaption>
-    </figure>
   </section>
 
   <!-- 4. PROCESS PRESENTATION -->
@@ -557,12 +619,12 @@
   <section id="files">
     <h2>5. Design Files &amp; Simulation Links</h2>
     <p>
-      You can try my interactive Tinkercad simulation directly in your browser or download the 3D model file and Arduino code below:
+      You can try my interactive Tinkercad simulation, view my Fusion 360 3D model, or download the design files below:
     </p>
 
     <div class="links-row">
       <a id="link-circuit" class="btn" href="#PASTE_TINKERCAD_CIRCUIT_LINK" target="_blank">Open Tinkercad Circuit Simulation</a>
-      <a id="link-3d" class="btn btn-secondary" href="#PASTE_TINKERCAD_3D_LINK" target="_blank">View 3D Model in Tinkercad</a>
+      <a id="link-3d" class="btn btn-secondary" href="#PASTE_FUSION_360_LINK" target="_blank">View 3D Model in Fusion 360</a>
       <a class="btn btn-secondary" href="carebox-enclosure.stl" download>Download 3D Model (.STL)</a>
     </div>
 
@@ -735,9 +797,58 @@ void loop() {
 
   // Trigger file picker when clicking an image slot (unless editing the caption text)
   function pickImageForSlot(imgId, event) {
-    if (event && event.target && event.target.tagName.toLowerCase() === 'figcaption') {
+    if (event && event.target && (event.target.tagName.toLowerCase() === 'figcaption' || event.target.classList.contains('remove-box-btn'))) {
       return;
     }
+    activeImageId = imgId;
+    filePicker.click();
+  }
+
+  // Dynamically add a new uploadable image box to a section grid
+  function addImageBox(gridId, labelText) {
+    const grid = document.getElementById(gridId);
+    if (!grid) return;
+
+    const totalFigs = document.querySelectorAll('main figure').length + 1;
+    const newImgId = 'img-custom-' + Date.now();
+
+    const figure = document.createElement('figure');
+    figure.className = 'uploadable';
+    figure.setAttribute('onclick', `pickImageForSlot('${newImgId}', event)`);
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'remove-box-btn';
+    removeBtn.title = 'Remove this image box';
+    removeBtn.innerHTML = '&times;';
+    removeBtn.setAttribute('onclick', 'removeImageBox(this, event)');
+
+    const img = document.createElement('img');
+    img.id = newImgId;
+    img.src = `https://placehold.co/600x400/f3f4f6/374151?text=Click+to+Upload+${encodeURIComponent(labelText)}`;
+    img.alt = labelText;
+
+    const hint = document.createElement('span');
+    hint.className = 'upload-hint';
+    hint.textContent = 'Click box to upload image';
+
+    const caption = document.createElement('figcaption');
+    caption.setAttribute('contenteditable', 'true');
+    caption.textContent = `Figure ${totalFigs}: Click here to describe this ${labelText.toLowerCase()}.`;
+
+    figure.appendChild(removeBtn);
+    figure.appendChild(img);
+    figure.appendChild(hint);
+    figure.appendChild(caption);
+    grid.appendChild(figure);
+  }
+
+  // Remove an unwanted image box
+  function removeImageBox(btnEl, event) {
+    if (event) event.stopPropagation();
+    const fig = btnEl.closest('figure');
+    if (fig) fig.remove();
+  }
     activeImageId = imgId;
     filePicker.click();
   }
@@ -808,7 +919,7 @@ void loop() {
     if (modal) modal.remove();
     const picker = clone.querySelector('#hiddenImagePicker');
     if (picker) picker.remove();
-    clone.querySelectorAll('.upload-hint').forEach(el => el.remove());
+    clone.querySelectorAll('.upload-hint, .add-box-btn, .remove-box-btn').forEach(el => el.remove());
     clone.querySelectorAll('script').forEach(el => el.remove());
 
     // Strip contenteditable and click handlers so visitors see a clean portfolio page
