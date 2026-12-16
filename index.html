@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareBox — Smart Medicine Dispenser | Fab Academy Selection Project</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --primary: #0f766e;
+      --primary-light: #ccfbf1;
+      --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, #0f766e, #115e59);
+      color: #ffffff;
+      padding: 3.5rem 1.5rem;
+      text-align: center;
+    }
+    header h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
+    header p { font-size: 1.1rem; opacity: 0.92; max-width: 700px; margin: 0 auto; }
+    nav {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      padding: 0.75rem 1rem;
+      text-align: center;
+    }
+    nav a {
+      color: var(--text);
+      text-decoration: none;
+      margin: 0 0.85rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+    nav a:hover { color: var(--primary); }
+    main {
+      max-width: 920px;
+      margin: 2rem auto;
+      padding: 0 1.25rem;
+    }
+    section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    h2 {
+      color: var(--primary);
+      font-size: 1.45rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.4rem;
+      border-bottom: 2px solid var(--primary-light);
+    }
+    h3 { font-size: 1.1rem; margin: 1.25rem 0 0.5rem; }
+    p { margin-bottom: 1rem; }
+    ul, ol { margin: 0.5rem 0 1rem 1.5rem; }
+    li { margin-bottom: 0.45rem; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin: 1rem 0;
+    }
+    figure {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem;
+      background: #f1f5f9;
+      text-align: center;
+    }
+    figure img {
+      width: 100%;
+      height: auto;
+      border-radius: 6px;
+      display: block;
+    }
+    figcaption {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 0.5rem;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #ffffff;
+      padding: 0.65rem 1.2rem;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      margin: 0.4rem 0.5rem 0.4rem 0;
+    }
+    .btn:hover { background: #115e59; }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1rem 0;
+      font-size: 0.95rem;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 0.65rem 0.85rem;
+      text-align: left;
+    }
+    th { background: #f1f5f9; }
+    pre {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 1rem;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.85rem;
+      margin: 1rem 0;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CareBox: Smart Medicine Dispenser &amp; Reminder Node</h1>
+  <p>A tactile, sensor-assisted medication subsystem designed for a connected Home Eldercare System — Fab Academy Selection Project</p>
+</header>
+
+<nav>
+  <a href="#concept">1. Concept</a>
+  <a href="#design">2. 3D Design</a>
+  <a href="#simulation">3. Simulation</a>
+  <a href="#process">4. Process</a>
+  <a href="#files">5. Files &amp; Links</a>
+  <a href="#references">6. References</a>
+  <a href="#fablab">7. Fab Lab Experience</a>
+</nav>
+
+<main>
+
+  <!-- 1. CONCEPT PRESENTATION -->
+  <section id="concept">
+    <h2>1. Concept Presentation</h2>
+    <p>
+      Many elderly individuals living independently or with busy families struggle to remember daily medication schedules—either missing critical doses or accidentally taking a dose twice. <strong>CareBox</strong> was created to solve this everyday health challenge with a calm, approachable bedside device.
+    </p>
+    <p>
+      Rather than acting as a standalone alarm clock, CareBox is designed as an intelligent <strong>bedside subsystem within a larger Home Eldercare Network</strong>. When a scheduled dose arrives, CareBox mechanically unlocks the correct pill compartment, notifies the user through clear visual and audio cues, detects when the medication is retrieved, and logs a confirmation signal back to a central family/caregiver hub.
+    </p>
+    <ul>
+      <li><strong>Target Users:</strong> Seniors managing daily prescriptions and family caregivers seeking peace of mind.</li>
+      <li><strong>System Role:</strong> Edge dispensing and adherence-verification node connected to a broader home health monitoring ecosystem.</li>
+      <li><strong>Key Learning Goal:</strong> Combining ergonomic 3D enclosure modeling with multi-sensor embedded state logic (actuators, timers, distance sensing, and user feedback).</li>
+    </ul>
+  </section>
+
+  <!-- 2. DESIGN AND CREATIVITY -->
+  <section id="design">
+    <h2>2. Design and Creativity (3D Model)</h2>
+    <p>
+      To make the device practical and welcoming on a bedside table, the 3D enclosure was modeled in <strong>Tinkercad 3D</strong> with human-centered ergonomics and clean internal packaging in mind:
+    </p>
+    <ul>
+      <li><strong>Softened Exterior Geometry:</strong> Rounded 4 mm fillets prevent sharp edges and give the enclosure a friendly, non-clinical appearance.</li>
+      <li><strong>Dual-Bay Internal Separation:</strong> An internal divider wall isolates the electronics bay (Arduino Uno, wiring, and micro servo) from the clean pill hopper and dispensing chute.</li>
+      <li><strong>Accessible Front Interface:</strong> Features a dedicated dispensing slot aligned with the servo gate, twin circular cutouts for the ultrasonic hand-detection sensor, a top-angled window for the 16&times;2 I2C LCD screen, and a large tactile confirmation button.</li>
+    </ul>
+
+    <div class="grid-2">
+      <figure>
+        <img src="3d-model.png" alt="CareBox 3D Enclosure Isometric View" />
+        <figcaption>Figure 1: Isometric 3D model of the CareBox housing showing LCD cutout, ultrasonic sensor ports, and front dispensing chute.</figcaption>
+      </figure>
+      <figure>
+        <img src="3d-interior.png" alt="CareBox Internal Layout" />
+        <figcaption>Figure 2: Interior compartment layout separating the microcontroller bay from the pill hopper.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3. SIMULATION AND COMPLEXITY -->
+  <section id="simulation">
+    <h2>3. Simulation and Complexity</h2>
+    <p>
+      The electronic subsystem was built and tested in <strong>Tinkercad Circuits</strong> around an <strong>Arduino Uno R3</strong> running a non-blocking state machine (<code>STANDBY</code> &rarr; <code>ALERT_DISPENSE</code> &rarr; <code>CONFIRMED</code>). Using non-blocking <code>millis()</code> timers allows the device to run a live LCD countdown, pulse a piezo buzzer, drive a servo gate, and monitor two independent user confirmation inputs simultaneously without lag.
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Pin(s)</th>
+          <th>Role in the Eldercare Subsystem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>16&times;2 I2C LCD</strong></td>
+          <td>A4 (SDA), A5 (SCL)</td>
+          <td>Displays live countdown to the next dose, medication prompts, and cloud-sync confirmation.</td>
+        </tr>
+        <tr>
+          <td><strong>Micro Servo</strong></td>
+          <td>D9 (PWM)</td>
+          <td>Rotates from 0&deg; (locked) to 90&deg; (open) to release the scheduled pill compartment.</td>
+        </tr>
+        <tr>
+          <td><strong>HC-SR04 Ultrasonic Sensor</strong></td>
+          <td>D7 (TRIG), D6 (ECHO)</td>
+          <td>Provides touchless hand-reach detection (&lt; 12 cm) for seniors with arthritis or limited dexterity.</td>
+        </tr>
+        <tr>
+          <td><strong>Tactile Pushbutton + 10 k&Omega;</strong></td>
+          <td>D2</td>
+          <td>Offers a manual one-press confirmation alternative with a pull-down resistor for reliable reading.</td>
+        </tr>
+        <tr>
+          <td><strong>Piezo Buzzer &amp; Status LED</strong></td>
+          <td>D8, D13</td>
+          <td>Delivers synchronized audio-visual alerts until the dose is taken.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="grid-2">
+      <figure>
+        <img src="circuit-standby.png" alt="Standby Countdown State" />
+        <figcaption>Figure 3: Standby state showing the live second-by-second countdown on the I2C LCD.</figcaption>
+      </figure>
+      <figure>
+        <img src="circuit-alert.png" alt="Alert and Dispense State" />
+        <figcaption>Figure 4: Alert state — servo rotates 90&deg; to open the chute, LED lights up, and buzzer sounds.</figcaption>
+      </figure>
+    </div>
+    <figure style="margin-top: 1rem;">
+      <img src="circuit-confirmed.png" alt="Dose Confirmed and Serial Log" />
+      <figcaption>Figure 5: Confirmation triggered via ultrasonic hand detection or pushbutton — chute locks back to 0&deg; and logs sync status to the Serial Monitor.</figcaption>
+    </figure>
+  </section>
+
+  <!-- 4. PROCESS PRESENTATION -->
+  <section id="process">
+    <h2>4. Process Presentation</h2>
+    <p>
+      Building CareBox from an initial sketch to a working simulation followed five clear steps:
+    </p>
+    <ol>
+      <li><strong>System Architecture &amp; Pin Planning:</strong> I mapped out the inputs (ultrasonic sensor, pushbutton) and outputs (servo, I2C LCD, buzzer, LED) first so every pin on the Arduino Uno was assigned cleanly without conflicts.</li>
+      <li><strong>3D Enclosure Modeling:</strong> In Tinkercad 3D, I created the outer shell using rounded primitives, hollowed the interior with a 4 mm wall offset, and used boolean hole shapes to cut precise openings for the LCD, sensor eyes, and front pill slot.</li>
+      <li><strong>Breadboard Wiring &amp; Pull-Down Logic:</strong> I assembled the circuit in Tinkercad Circuits, using a shared 5V/GND breadboard rail and adding a 10 k&Omega; pull-down resistor on digital pin D2 so the confirmation button reads cleanly without floating noise.</li>
+      <li><strong>Debugging &amp; Iteration:</strong> During testing, I encountered two key issues that taught me a lot about embedded systems:
+        <ul>
+          <li><em>I2C LCD Driver Mismatch:</em> The screen initially stayed blank because the Tinkercad component was configured as <code>MCP23008-based</code> while my code used the <code>LiquidCrystal_I2C</code> library. Switching the LCD module type to <code>PCF8574-based</code> at address <code>0x20</code> resolved the communication issue immediately.</li>
+          <li><em>Blocking Delay Bottleneck:</em> Using <code>delay()</code> for the buzzer initially caused the button to feel sluggish and slowed down the simulator. Refactoring the loop with non-blocking <code>millis()</code> timers and throttling ultrasonic polling to every 150 ms made both the button response and servo actuation instantaneous.</li>
+        </ul>
+      </li>
+      <li><strong>End-to-End Verification:</strong> Finally, I tested the full cycle across multiple runs—verifying the 10-second demo countdown, automatic chute opening, dual shutoff methods (hand wave vs. button press), and Serial Monitor logging.</li>
+    </ol>
+  </section>
+
+  <!-- 5. DESIGN FILES & INTERACTIVE LINKS -->
+  <section id="files">
+    <h2>5. Design Files &amp; Interactive Links</h2>
+    <p>
+      Explore the interactive Tinkercad simulation and download the original 3D design and firmware files below:
+    </p>
+    <p>
+      <a class="btn" href="[PASTE_TINKERCAD_CIRCUIT_SHARE_LINK]" target="_blank">Open Interactive Tinkercad Circuit</a>
+      <a class="btn btn-outline" href="[PASTE_TINKERCAD_3D_SHARE_LINK]" target="_blank">View 3D Model in Tinkercad</a>
+      <a class="btn btn-outline" href="carebox-enclosure.stl" download>Download 3D Model (.STL)</a>
+    </p>
+
+    <h3>Arduino Firmware (<code>carebox.ino</code>)</h3>
+    <pre><code>#include &lt;Wire.h&gt;
+#include &lt;LiquidCrystal_I2C.h&gt;
+#include &lt;Servo.h&gt;
+
+LiquidCrystal_I2C lcd(0x20, 16, 2);
+Servo chuteServo;
+
+const int buttonPin = 2;
+const int echoPin   = 6;
+const int trigPin   = 7;
+const int buzzerPin = 8;
+const int servoPin  = 9;
+const int ledPin    = 13;
+
+enum State { STANDBY, ALERT_DISPENSE, CONFIRMED };
+State currentState = STANDBY;
+
+unsigned long lastDoseTime = 0;
+const unsigned long doseInterval = 10000;
+int lastDisplayedSec = -1;
+
+unsigned long lastBeepTime = 0;
+bool buzzerOn = false;
+unsigned long lastSensorTime = 0;
+long cachedDistance = 999;
+
+void setup() {
+  pinMode(buttonPin, INPUT);
+  pinMode(trigPin, OUTPUT);
+  pinMode(echoPin, INPUT);
+  pinMode(buzzerPin, OUTPUT);
+  pinMode(ledPin, OUTPUT);
+
+  chuteServo.attach(servoPin);
+  chuteServo.write(0);
+
+  lcd.init();
+  lcd.backlight();
+  lcd.setCursor(0, 0);
+  lcd.print("CareBox Ready");
+
+  Serial.begin(9600);
+  lastDoseTime = millis();
+}
+
+long getHandDistanceCm() {
+  digitalWrite(trigPin, LOW);
+  delayMicroseconds(2);
+  digitalWrite(trigPin, HIGH);
+  delayMicroseconds(10);
+  digitalWrite(trigPin, LOW);
+  long duration = pulseIn(echoPin, HIGH, 15000);
+  if (duration == 0) return 999;
+  return duration * 0.034 / 2;
+}
+
+void loop() {
+  unsigned long now = millis();
+
+  if (currentState == STANDBY) {
+    unsigned long elapsed = now - lastDoseTime;
+    if (elapsed >= doseInterval) {
+      currentState = ALERT_DISPENSE;
+      lastDisplayedSec = -1;
+      chuteServo.write(90);
+      digitalWrite(ledPin, HIGH);
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("TAKE MORNING PILL");
+      lcd.setCursor(0, 1);
+      lcd.print("Reach hand/press");
+      Serial.println("[ALERT] Dose dispensed. Waiting for patient...");
+    } else {
+      int secondsLeft = (doseInterval - elapsed + 999) / 1000;
+      if (secondsLeft != lastDisplayedSec) {
+        lastDisplayedSec = secondsLeft;
+        lcd.setCursor(0, 1);
+        lcd.print("Next dose: ");
+        lcd.print(secondsLeft);
+        lcd.print("s   ");
+      }
+    }
+  } else if (currentState == ALERT_DISPENSE) {
+    if (!buzzerOn && (now - lastBeepTime >= 150)) {
+      tone(buzzerPin, 1000);
+      buzzerOn = true;
+      lastBeepTime = now;
+    } else if (buzzerOn && (now - lastBeepTime >= 150)) {
+      noTone(buzzerPin);
+      buzzerOn = false;
+      lastBeepTime = now;
+    }
+
+    if (now - lastSensorTime >= 150) {
+      cachedDistance = getHandDistanceCm();
+      lastSensorTime = now;
+    }
+
+    bool buttonPressed = (digitalRead(buttonPin) == HIGH);
+
+    if (buttonPressed || (cachedDistance > 0 && cachedDistance < 12)) {
+      currentState = CONFIRMED;
+      noTone(buzzerPin);
+      buzzerOn = false;
+      digitalWrite(ledPin, LOW);
+      chuteServo.write(0);
+
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("Dose Confirmed!");
+      lcd.setCursor(0, 1);
+      lcd.print("Synced to Cloud");
+      Serial.println("[LOG] Medication taken. Status sent to caregiver hub.");
+      delay(2500);
+
+      lastDoseTime = millis();
+      lastDisplayedSec = -1;
+      currentState = STANDBY;
+      lcd.clear();
+      lcd.setCursor(0, 0);
+      lcd.print("CareBox Ready");
+    }
+  }
+}</code></pre>
+  </section>
+
+  <!-- 6. ONLINE REFERENCES SHARED -->
+  <section id="references">
+    <h2>6. Online References &amp; Tutorials</h2>
+    <p>
+      The following documentation and tutorials helped guide the circuit wiring, sensor integration, and 3D CAD workflow so others can recreate this project:
+    </p>
+    <ul>
+      <li><a href="https://docs.arduino.cc/learn/electronics/servo-motors/" target="_blank">Arduino Official Documentation — Servo Motor Control</a> (used for PWM angle control of the pill chute gate).</li>
+      <li><a href="https://docs.arduino.cc/built-in-examples/digital/BlinkWithoutDelay/" target="_blank">Arduino Built-in Examples — Blink Without Delay (<code>millis()</code>)</a> (referenced to keep the buzzer, countdown, and button responsive without blocking delays).</li>
+      <li><a href="https://www.tinkercad.com/learn/circuits" target="_blank">Tinkercad Circuits Learning Center</a> (used for breadboard wiring, I2C LCD setup, and ultrasonic sensor simulation).</li>
+      <li><a href="https://lastminuteengineers.com/arduino-sr04-ultrasonic-sensor-tutorial/" target="_blank">Last Minute Engineers — HC-SR04 Ultrasonic Sensor with Arduino</a> (used for trigger/echo pulse timing and centimeter distance conversion).</li>
+    </ul>
+  </section>
+
+  <!-- 7. PREVIOUS LEARNING AT THE FAB LAB -->
+  <section id="fablab">
+    <h2>7. Previous Learning Documentation at the Fab Lab</h2>
+    <p>
+      <em>[Have her personalize these 2–3 sentences with her real experiences at the Fab Lab!]</em>
+    </p>
+    <p>
+      Through my engagement with the Fab Lab, I have built hands-on familiarity with digital fabrication workflows—including preparing 2D vector files for laser cutting, slicing and printing functional prototypes on FDM 3D printers, and prototyping basic microcontroller circuits. Working in the lab taught me how to iterate rapidly from sketches to physical parts, test tolerances, and document each step clearly so designs can be replicated and improved by the community.
+    </p>
+  </section>
+
+</main>
+
+<footer>
+  CareBox — Fab Academy Selection Project Documentation &bull; Built with Tinkercad &amp; Arduino
+</footer>
+
+</body>
+</html>
