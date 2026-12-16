@@ -573,6 +573,9 @@
           <td><code>D8</code>, <code>D13</code></td>
           <td>Provides audio beeps and a visual light alert until the dose is taken.</td>
         </tr>
+      </tbody>
+    </table>
+
     <div class="img-grid" id="simulation-grid">
       <figure class="uploadable" onclick="pickImageForSlot('img-circuit-standby', event)">
         <button type="button" class="remove-box-btn" title="Remove this image box" onclick="removeImageBox(this, event)">&times;</button>
@@ -848,9 +851,6 @@ void loop() {
     if (event) event.stopPropagation();
     const fig = btnEl.closest('figure');
     if (fig) fig.remove();
-  }
-    activeImageId = imgId;
-    filePicker.click();
   }
 
   // Resize/compress uploaded photo and embed it directly into the image slot
